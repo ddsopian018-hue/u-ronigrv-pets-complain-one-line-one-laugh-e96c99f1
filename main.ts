@@ -9,11 +9,13 @@ const LINE =
   "He bought me a $40 scratching post, then screamed when I scratched the $400 couch — I was only using the expensive one.";
 
 // Validation guard: the entry must be exactly one non-blank line, 1-140 chars,
-// with no line breaks hiding inside it.
+// with no line breaks hiding inside it, and no stray leading/trailing space
+// (the payoff lands on the final clause, so the line must end exactly there).
 if (
   LINE.trim().length === 0 ||
   LINE.length < 1 ||
   LINE.length > 140 ||
+  LINE !== LINE.trim() ||
   LINE.includes("\n") ||
   LINE.includes("\r")
 ) {
